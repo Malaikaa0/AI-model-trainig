@@ -4,8 +4,8 @@ Predicts how many units (kWh) a home will use the next day, using a random fores
 
 AI2002 Artificial Intelligence semester project, Path A (software). Team: Malaika (24i-3098) and Mohammad Ahmad (24i-3010), SE-A. Instructor: Dr. Bilal.
 
-- **Live app:** [PASTE APP LINK]
-- **Source code:** [PASTE GITHUB LINK]
+- **Live app:** https://ai-model-trainig-hxsfgwgqz9oszewjay4tqj.streamlit.app/
+- **Source code:** https://github.com/Malaikaa0/AI-model-trainig
 
 The app is deployed on Streamlit Community Cloud from this repository.
 
