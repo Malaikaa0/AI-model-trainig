@@ -33,6 +33,8 @@ VALIDATION_START = "2019-02-01"
 TEST_START = "2019-04-01"
 SEED = 42  # same random numbers every run, so results can be reproduced
 INPUT_SETS = {"without temperature": BASE_FEATURES, "with temperature": FEATURES}
+BLEND = "Average of yesterday and 7-day mean"  # a second, stronger baseline
+BASELINES = ["Same as yesterday", BLEND]
 
 
 def new_forest(min_samples_leaf: int) -> RandomForestRegressor:
@@ -83,9 +85,11 @@ def main() -> None:
         ("validation", train, validation),
         ("test", pd.concat([train, validation]), test),
     ]:
-        # Baseline needs no learning: tomorrow = today.
+        # Baselines need no learning.
         rows.append({"split": split, "model": "Same as yesterday", "inputs": "yesterday only",
                      **score(evaluate[TARGET], evaluate["lag1"])})
+        rows.append({"split": split, "model": BLEND, "inputs": "yesterday and 7-day mean",
+                     **score(evaluate[TARGET], (evaluate["lag1"] + evaluate["mean7"]) / 2)})
         for (name, inputs), model in candidates.items():
             predicted = fit_and_predict(model, INPUT_SETS[inputs], learn, evaluate)
             rows.append({"split": split, "model": name, "inputs": inputs,
@@ -97,7 +101,7 @@ def main() -> None:
     print(results.round(3).to_string(index=False))
 
     # 3. Pick the model and inputs with the lowest validation error. Test scores play no part.
-    ml_validation = results[(results["split"] == "validation") & (results["model"] != "Same as yesterday")]
+    ml_validation = results[(results["split"] == "validation") & (~results["model"].isin(BASELINES))]
     best = ml_validation.loc[ml_validation["MAE"].idxmin()]
     best_name, best_inputs = best["model"], best["inputs"]
     best_features = INPUT_SETS[best_inputs]
