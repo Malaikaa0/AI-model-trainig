@@ -1,0 +1,4 @@
+usage_group,kwh,error,baseline_error
+low,9.86,2.01,1.80
+medium,18.26,2.40,2.71
+high,38.80,5.38,6.02

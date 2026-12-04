@@ -1,0 +1,14 @@
+[theme]
+base = "light"
+primaryColor = "#B4235A"
+backgroundColor = "#FFF9FC"
+secondaryBackgroundColor = "#FDEEF5"
+textColor = "#3D1F3F"
+borderColor = "#F3CFDF"
+baseRadius = "large"
+buttonRadius = "full"
+font = "Nunito:https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap"
+headingFont = "Fredoka:https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap"
+
+[browser]
+gatherUsageStats = false

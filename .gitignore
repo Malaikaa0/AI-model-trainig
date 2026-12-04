@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.streamlit/secrets.toml
+
+# Too large; download links are in README.md
+data/raw/
+data/processed/features.csv
+
+# Team-only files (submitted on Google Classroom, not published)
+*.pdf
+TRACKER.md
+PROJECT_NOTES.md
+DEPLOY.md
+report/*.docx
+report/*.pptx
