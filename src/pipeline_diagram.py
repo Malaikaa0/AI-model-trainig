@@ -10,17 +10,19 @@ from matplotlib.patches import FancyBboxPatch
 
 from features import ROOT
 
-BLUE, GREEN, ORANGE = "#DBEAFE", "#DCFCE7", "#FEF3C7"
+# Black and white: unfilled boxes with black borders, so the figure prints cleanly.
+BLUE = GREEN = ORANGE = "white"
+INK = "black"
 
 
 def box(axes, x, y, text, colour):
     axes.add_patch(FancyBboxPatch((x - 1.45, y - 0.55), 2.9, 1.1, boxstyle="round,pad=0.05",
-                                  facecolor=colour, edgecolor="#374151"))
-    axes.text(x, y, text, ha="center", va="center", fontsize=8.5)
+                                  facecolor=colour, edgecolor=INK, linewidth=1.2))
+    axes.text(x, y, text, ha="center", va="center", fontsize=8.5, color=INK)
 
 
 def arrow(axes, start, end):
-    axes.annotate("", xy=end, xytext=start, arrowprops={"arrowstyle": "->", "color": "#374151"})
+    axes.annotate("", xy=end, xytext=start, arrowprops={"arrowstyle": "->", "color": INK})
 
 
 def main() -> None:
@@ -56,8 +58,8 @@ def main() -> None:
         arrow(axes, (x, 2.1), (x + 0.5, 2.1))
 
     # The saved model feeds the app.
-    axes.plot([1.75, 1.75], [4.7, 4.0], color="#374151", linewidth=1, linestyle="--")
-    axes.plot([1.75, 8.75], [4.0, 4.0], color="#374151", linewidth=1, linestyle="--")
+    axes.plot([1.75, 1.75], [4.7, 4.0], color=INK, linewidth=1, linestyle="--")
+    axes.plot([1.75, 8.75], [4.0, 4.0], color=INK, linewidth=1, linestyle="--")
     arrow(axes, (8.75, 4.0), (8.75, 2.7))
     axes.text(5.25, 4.15, "saved model", ha="center", fontsize=8)
 
